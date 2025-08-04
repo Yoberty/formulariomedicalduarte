@@ -1,0 +1,87 @@
+/* Definición de variables de color globales */
+:root {
+    --primary-blue: #007bff;
+    --secondary-green: #28a745;
+    --alert-error-bg: #dc3545; /* Rojo para errores */
+    --alert-success-bg: var(--secondary-green); /* Verde para éxito */
+    --white: #ffffff;
+    --light-gray: #f0f4f8;
+    --dark-text: #343a40;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para simular un ambiente más humano y menos genérico */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-blue); /* Color de respaldo */
+    background-image: linear-gradient(135deg, var(--primary-blue), var(--secondary-green));
+    color: var(--dark-text);
+}
+
+/* Animación sutil para los elementos al cargar */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Estilo para los cards de Derechos y Deberes */
+.info-card {
+    background-color: rgba(255, 255, 255, 0.85); /* Aumenté la opacidad para mejor legibilidad */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow);
+}
+
+/* Estilo para los botones principales */
+.main-btn {
+    transition: all 0.3s ease;
+}
+.main-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.2);
+}
+
+/* Ocultar scrollbar pero permitir scroll */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Clases y animación para alertas personalizadas */
+.alert {
+    padding: 1rem;
+    color: var(--white);
+    border-radius: 0.5rem;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 0.5rem;
+    animation: slideIn 0.5s ease-out;
+}
+
+.alert-success {
+    background-color: var(--alert-success-bg);
+}
+
+.alert-error {
+    background-color: var(--alert-error-bg);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
